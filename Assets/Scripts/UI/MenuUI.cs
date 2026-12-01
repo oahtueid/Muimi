@@ -11,7 +11,7 @@ public class MenuUI : MonoBehaviour
     public CanvasGroup canvasGroup;
     public UIType type = UIType.Screen;
 
-    void Awake()
+    protected virtual void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
     }
@@ -23,7 +23,9 @@ public class MenuUI : MonoBehaviour
         canvasGroup.blocksRaycasts = true;
         GameObject target = LastSelected ? LastSelected : defaultSelected;
         EventSystem.current.SetSelectedGameObject(target);
+        OnOpen();
     }
+    public virtual void OnOpen(){}
 
     public void Close()
     {

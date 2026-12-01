@@ -76,13 +76,13 @@ public class MenuManager : PersistentManager<MenuManager>
     public void Save()
     {
         OpenDataMenu();
-        SavedDataManager.currentAction = SavedDataManager.DataAction.Save;
+        SavedDataMenu.currentAction = SavedDataMenu.DataAction.Save;
     }
 
     public void Load()
     {
         OpenDataMenu();
-        SavedDataManager.currentAction = SavedDataManager.DataAction.Load;
+        SavedDataMenu.currentAction = SavedDataMenu.DataAction.Load;
     }
 
     // public void Config()

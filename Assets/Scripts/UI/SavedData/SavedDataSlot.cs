@@ -10,9 +10,12 @@ public class SavedDataSlot : MonoBehaviour
     [SerializeField]
     TextMeshProUGUI savedStory;
 
-    SaveData data;
-
     void Start()
+    {
+        GetComponent<Button>().onClick.AddListener(OnClick);
+    }
+
+    public void SetData(SaveData data)
     {
         if (data != null)
         {
@@ -22,20 +25,22 @@ public class SavedDataSlot : MonoBehaviour
         {
             savedTime.text = "No data saved";
         }
-        GetComponent<Button>().onClick.AddListener(OnClick);
-    }
-
-    public void SetData(SaveData data)
-    {
-        this.data = data;
     }
 
     void OnClick()
     {
-        int index = transform.GetSiblingIndex();
-        if (SavedDataManager.currentAction == SavedDataManager.DataAction.Save)
-            GameManager.Instance.Save(index);
+        int slot = GetSlot();
+        if (SavedDataMenu.currentAction == SavedDataMenu.DataAction.Save)
+        {
+            DataManager.Instance.Save(slot);
+        }
         else
-            GameManager.Instance.Load(index);
+        {
+            DataManager.Instance.Load(slot);
+        }
+    }
+    public int GetSlot()
+    {
+        return transform.GetSiblingIndex();
     }
 }

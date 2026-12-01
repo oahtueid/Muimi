@@ -13460,7 +13460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Menu
   mainMenu: {fileID: 666310532}
-  dataMenu: {fileID: 2092312434}
+  dataMenu: {fileID: 2092312433}
   confirmPanel: {fileID: 362917331}
 --- !u!1 &1602126691
 GameObject:
@@ -20623,6 +20623,7 @@ GameObject:
   - component: {fileID: 2069000211}
   - component: {fileID: 2069000214}
   - component: {fileID: 2069000215}
+  - component: {fileID: 2069000216}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -20698,6 +20699,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8d5021e0e2471840bc756ef018a6292, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlagManager
+--- !u!114 &2069000216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069000208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fca31004158004489a4fcd75e904d61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DataManager
+  fileNamePrefix: data_
+  useEncryption: 1
 --- !u!1001 &2082075227
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20839,7 +20854,6 @@ GameObject:
   - component: {fileID: 2092312431}
   - component: {fileID: 2092312430}
   - component: {fileID: 2092312433}
-  - component: {fileID: 2092312434}
   - component: {fileID: 2092312435}
   m_Layer: 5
   m_Name: DataMenu
@@ -20918,18 +20932,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e290bded9fceba743b2ce09c3a493e2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SavedDataList
---- !u!114 &2092312434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092312428}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c72e553ac6e6e4f43b605ff1837a0d8d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuUI
   defaultSelected: {fileID: 215018353}
   canvasGroup: {fileID: 0}
   type: 0
