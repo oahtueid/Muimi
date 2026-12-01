@@ -32,7 +32,9 @@ public class PersistentManager<T> : MonoBehaviour
         }
         instance = (T)this;
         DontDestroyOnLoad(gameObject);
+        OnAwake();
     }
+    protected virtual void OnAwake() { }
 }
 
 public class SceneManager<T> : MonoBehaviour
