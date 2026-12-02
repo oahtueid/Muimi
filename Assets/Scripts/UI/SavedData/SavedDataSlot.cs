@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,7 +20,7 @@ public class SavedDataSlot : MonoBehaviour
     {
         if (data != null)
         {
-            savedTime.text = data.saveTime.ToLongTimeString();
+            savedTime.text = DateTime.FromBinary(data.saveTime).ToLongTimeString();
         }
         else
         {
@@ -32,7 +33,8 @@ public class SavedDataSlot : MonoBehaviour
         int slot = GetSlot();
         if (SavedDataMenu.currentAction == SavedDataMenu.DataAction.Save)
         {
-            DataManager.Instance.Save(slot);
+            SaveData data = DataManager.Instance.Save(slot);
+            SetData(data);
         }
         else
         {

@@ -57,14 +57,17 @@ public class MenuManager : PersistentManager<MenuManager>
         {
             InputStateManager.Instance.PopState();
             return;
-        }
-        ;
+        };
         MenuUI current = menuStack.Pop();
         current.Close();
         if (menuStack.Count > 0)
         {
             Debug.Log("open: " + menuStack.Peek().gameObject.name);
             menuStack.Peek().Open();
+        }
+        else if (menuStack.Count == 0)
+        {
+            InputStateManager.Instance.PopState();
         }
     }
 

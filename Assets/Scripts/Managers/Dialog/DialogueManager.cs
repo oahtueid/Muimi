@@ -15,7 +15,7 @@ public struct DialogueData
     public List<Choice> choices;
 }
 
-public class DialogueManager : PersistentManager<DialogueManager>
+public class DialogueManager : PersistentManager<DialogueManager>, IDataPersistence
 {
     public TextAsset inkJson;
     public Story currentStory { get; private set; }
@@ -87,7 +87,6 @@ public class DialogueManager : PersistentManager<DialogueManager>
             OnExitDialogue?.Invoke();
             // OnFinishDialogue?.Invoke();
             EventBus.Publish(new DialogueFinishedEvent(CurrentKnotName));
-            InputStateManager.Instance.PopState();
         }
     }
 
@@ -199,19 +198,31 @@ public class DialogueManager : PersistentManager<DialogueManager>
         );
     }
 
-    public string Save()
+    public void SaveData(ref SaveData data)
     {
         if (!currentStory)
         {
             Debug.LogError("No Story to save!");
-            return "";
+            return;
         }
-        return currentStory.state.ToJson();
+        data.currentStoryJson = currentStory.state.ToJson();
     }
 
-    public void Load(string json)
+    public void LoadData(SaveData data)
     {
-        if (json != "")
-            currentStory.state.LoadJson(json);
+        if (data.currentStoryJson == "") return;
+
+        currentStory.state.LoadJson(data.currentStoryJson);
+        string text = currentStory.currentText;
+        List<Choice> choices = currentStory.currentChoices;
+        if(text != "" || choices.Count > 0)
+        {
+            DialogueData dialogueData = BuildDialogueData(text, choices, currentStory.currentTags);
+            OnProceedDialogue?.Invoke(dialogueData);
+        }
+        else
+        {
+            OnExitDialogue?.Invoke();
+        }
     }
 }
