@@ -12,11 +12,9 @@ public class SavedDataMenu : MenuUI
         Load,
     }
 
-    protected override void Awake()
+    protected override void OnAwake()
     {
-        base.Awake();
         saveSlots = GetComponentsInChildren<SavedDataSlot>();
-        Debug.Log("Data slots: " + saveSlots.Length);
     }
     public override void OnOpen()
     {
@@ -29,21 +27,5 @@ public class SavedDataMenu : MenuUI
             saveDatas.TryGetValue(saveSlot.GetSlot(), out SaveData saveData);
             saveSlot.SetData(saveData);
         }
-    }
-
-    void Start()
-    {
-
-        // BinarySaveSystem.Load();
-        // Debug.Log("Datas: " + BinarySaveSystem.saveDatas.Length);
-
-        // if (BinarySaveSystem.saveDatas != null)
-        // {
-        //     for (int i = 0; i < saveSlots.Length && i < BinarySaveSystem.saveDatas.Length; i++)
-        //     {
-        //         saveSlots[i].SetData(BinarySaveSystem.saveDatas[i]);
-        //         saveSlots[i].gameObject.SetActive(true);
-        //     }
-        // }
     }
 }

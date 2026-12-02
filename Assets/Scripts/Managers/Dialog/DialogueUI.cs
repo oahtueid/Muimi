@@ -71,6 +71,7 @@ public class DialogueUI : MonoBehaviour
     {
         root.gameObject.SetActive(false);
         sceneImage.gameObject.SetActive(false);
+        InputStateManager.Instance.PopState();
     }
 
     void HandleAdvanceInput()

@@ -9,7 +9,7 @@ using System;
 public class SaveData
 {
     public string currentStoryJson;
-    public DateTime saveTime;
+    public long saveTime;
 }
 
 public static class BinarySaveSystem
@@ -92,7 +92,7 @@ public static class BinarySaveSystem
         SaveData defaultData = new SaveData();
         TextAsset inkJson = Resources.Load<TextAsset>($"Dialogue/main");
         defaultData.currentStoryJson = "";
-        defaultData.saveTime = DateTime.Now;
+        defaultData.saveTime = DateTime.Now.ToBinary();
         return defaultData;
     }
 

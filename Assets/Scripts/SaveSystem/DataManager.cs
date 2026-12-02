@@ -28,29 +28,30 @@ public class DataManager : PersistentManager<DataManager>
         return new List<IDataPersistence>(dataPersistenceObjects);
     }
 
-    public void Save(int slot)
+    public SaveData Save(int slot)
     {
         if (saveData == null)
         {
             Debug.LogWarning(
                 "No data was found. A New Game needs to be started before data can be saved."
             );
-            return;
+            return null;
         }
         // call all IPersistableData objects to update saveData
         foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
         {
             dataPersistenceObj.SaveData(ref saveData);
         }
-        saveData.saveTime = DateTime.Now;
+        saveData.saveTime = DateTime.Now.ToBinary();
         dataHandler.Save(saveData, slot);
+        return saveData;
     }
 
     public void Load(int slot)
     {
         // read file -> get savedData
         saveData = dataHandler.Load(slot);
-                if (saveData == null) 
+        if (saveData == null) 
         {
             Debug.Log("No data was found. A New Game needs to be started before data can be loaded.");
             return;
@@ -59,7 +60,7 @@ public class DataManager : PersistentManager<DataManager>
         // call all IPersistableData objects to get savedData
         foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
         {
-            dataPersistenceObj.LoadData();
+            dataPersistenceObj.LoadData(saveData);
         }
     }
 
@@ -67,7 +68,7 @@ public class DataManager : PersistentManager<DataManager>
     {
         TextAsset inkJson = Resources.Load<TextAsset>($"Dialogue/main");
         saveData.currentStoryJson = "";
-        saveData.saveTime = DateTime.Now;
+        saveData.saveTime = DateTime.Now.ToBinary();
     }
     public Dictionary<int, SaveData> GetAllSaveData()
     {

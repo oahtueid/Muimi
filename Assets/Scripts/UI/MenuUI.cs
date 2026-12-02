@@ -11,10 +11,12 @@ public class MenuUI : MonoBehaviour
     public CanvasGroup canvasGroup;
     public UIType type = UIType.Screen;
 
-    protected virtual void Awake()
+    void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
+        OnAwake();
     }
+    protected virtual void OnAwake(){}
 
     public void Open()
     {

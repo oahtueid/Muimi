@@ -83,22 +83,6 @@ public class GameManager : PersistentManager<GameManager>
         MenuManager.Instance.HandleOpenCloseMenu();
     }
 
-    public void Save(int slot)
-    {
-        SaveData data = new SaveData();
-        string storyJson = DialogueManager.Instance.Save();
-        data.currentStoryJson = storyJson;
-        data.saveTime = DateTime.Now;
-        BinarySaveSystem.Save(data, slot);
-    }
-
-    public void Load(int slot)
-    {
-        Debug.Log("Load slot: " + slot);
-        SaveData data = BinarySaveSystem.Load(slot);
-        DialogueManager.Instance.Load(data.currentStoryJson);
-    }
-
     void OnLocationEntered(LocationEnteredEvent e)
     {
         if (!storyRuleDict.ContainsKey(e.locationId))
