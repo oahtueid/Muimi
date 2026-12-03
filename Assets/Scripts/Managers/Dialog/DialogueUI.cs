@@ -29,6 +29,7 @@ public class DialogueUI : MonoBehaviour
     [SerializeField]
     SlidingText narratorText;
     SlidingText currentText;
+    GameObject lastSelectedBtn;
 
     const string NONE = "none";
 
@@ -42,6 +43,7 @@ public class DialogueUI : MonoBehaviour
         DialogueManager.Instance.OnChangeSceneImage += UpdateSceneImage;
         contentText.OnFinishTyping += DisplayContinueHint;
         narratorText.OnFinishTyping += DisplayContinueHint;
+        MenuManager.Instance.OnOpenMenu += HandleChoiceButtonsInteraction;
     }
 
     public void OnDisable()
@@ -54,6 +56,7 @@ public class DialogueUI : MonoBehaviour
         DialogueManager.Instance.OnChangeSceneImage -= UpdateSceneImage;
         contentText.OnFinishTyping -= DisplayContinueHint;
         narratorText.OnFinishTyping -= DisplayContinueHint;
+        MenuManager.Instance.OnOpenMenu -= HandleChoiceButtonsInteraction;
     }
 
     void Start()
@@ -179,5 +182,22 @@ public class DialogueUI : MonoBehaviour
         }
         speakerImg.gameObject.SetActive(true);
         speakerImg.sprite = Resources.Load<Sprite>($"Potraits/{portraitName}");
+    }
+    void HandleChoiceButtonsInteraction(bool open)
+    {
+        if (open)
+        {
+            lastSelectedBtn = EventSystem.current.currentSelectedGameObject;
+        } else
+        {
+            if (lastSelectedBtn)
+                EventSystem.current.SetSelectedGameObject(lastSelectedBtn);
+            else
+            {
+                GameObject firstBtn = choiceBtnContainer.GetComponentInChildren<Button>().gameObject;
+                EventSystem.current.SetSelectedGameObject(firstBtn);
+            }
+        }
+        choiceBtnContainer.gameObject.SetActive(!open);
     }
 }
