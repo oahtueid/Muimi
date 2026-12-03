@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -14,13 +15,9 @@ public class MenuManager : PersistentManager<MenuManager>
     [SerializeField]
     MenuUI dataMenu;
 
-    // [SerializeField]
-    // GameObject optionMenu;
-
     [SerializeField]
     ConfirmPanel confirmPanel;
-
-    void Start() { }
+    public Action<bool> OnOpenMenu;
 
     public void Continue()
     {
@@ -30,6 +27,7 @@ public class MenuManager : PersistentManager<MenuManager>
             ui.Close();
         }
         InputStateManager.Instance.PopState();
+        OnOpenMenu?.Invoke(false);
     }
 
     public void Open(MenuUI ui)
@@ -51,26 +49,6 @@ public class MenuManager : PersistentManager<MenuManager>
         ui.Open();
     }
 
-    public void GoBack()
-    {
-        if (menuStack.Count == 0)
-        {
-            InputStateManager.Instance.PopState();
-            return;
-        };
-        MenuUI current = menuStack.Pop();
-        current.Close();
-        if (menuStack.Count > 0)
-        {
-            Debug.Log("open: " + menuStack.Peek().gameObject.name);
-            menuStack.Peek().Open();
-        }
-        else if (menuStack.Count == 0)
-        {
-            InputStateManager.Instance.PopState();
-        }
-    }
-
     void OpenDataMenu()
     {
         Open(dataMenu);
@@ -87,14 +65,6 @@ public class MenuManager : PersistentManager<MenuManager>
         OpenDataMenu();
         SavedDataMenu.currentAction = SavedDataMenu.DataAction.Load;
     }
-
-    // public void Config()
-    // {
-    //     optionMenu.SetActive(true);
-    //     mainMenu.SetActive(false);
-    //     currentOpenSubMenu = optionMenu;
-    //     EventSystem.current.SetSelectedGameObject(optionMenuFirst);
-    // }
 
     public void BackToMenu()
     {
@@ -124,11 +94,25 @@ public class MenuManager : PersistentManager<MenuManager>
     {
         if (menuStack.Count == 0)
         {
+            OnOpenMenu?.Invoke(true);
             Open(mainMenu);
             InputStateManager.Instance.PushState(new UIChoiceState());
         }
         else
-            GoBack();
+        {
+            MenuUI current = menuStack.Pop();
+            current.Close();
+            if (menuStack.Count > 0)
+            {
+                Debug.Log("open: " + menuStack.Peek().gameObject.name);
+                menuStack.Peek().Open();
+            }
+            else if (menuStack.Count == 0)
+            {
+                InputStateManager.Instance.PopState();
+                OnOpenMenu?.Invoke(false);
+            }
+        }
     }
 
     void ShowConfirmPanel(string content, UnityAction action)

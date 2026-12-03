@@ -61,6 +61,7 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
         OnEnterDialogue?.Invoke();
         Continue();
     }
+
     public void RequestAdvance()
     {
         OnAdvanceInput?.Invoke();
@@ -210,15 +211,20 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
 
     public void LoadData(SaveData data)
     {
-        if (data.currentStoryJson == "") return;
+        if (data.currentStoryJson == "")
+            return;
 
         currentStory.state.LoadJson(data.currentStoryJson);
         string text = currentStory.currentText;
         List<Choice> choices = currentStory.currentChoices;
-        if(text != "" || choices.Count > 0)
+        if (text != "" || choices.Count > 0)
         {
             DialogueData dialogueData = BuildDialogueData(text, choices, currentStory.currentTags);
             OnProceedDialogue?.Invoke(dialogueData);
+            if (choices.Count > 0)
+            {
+                InputStateManager.Instance.PushState(new StoryChoiceState());
+            }
         }
         else
         {

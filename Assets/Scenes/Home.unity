@@ -20712,7 +20712,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataManager
   fileNamePrefix: data_
-  useEncryption: 1
+  useEncryption: 0
 --- !u!1001 &2082075227
 PrefabInstance:
   m_ObjectHideFlags: 0
