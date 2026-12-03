@@ -4,7 +4,7 @@ EXTERNAL CompleteObjective(id)
 EXTERNAL StartMinigame(name)
 EXTERNAL PlayCutscene(name)
 \ #effect:flashback
-"Are you happy?" #speaker:??? #image:hidden_face
+"Are you happy?" #speaker:??? #image:hidden_face.jpg
 "..." #speaker:me
 "What if you can start over?" #speaker:???
 \ #effect:wake_up

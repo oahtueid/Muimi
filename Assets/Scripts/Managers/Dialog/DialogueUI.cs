@@ -1,11 +1,13 @@
+using System;
 using System.Collections.Generic;
 using Ink.Runtime;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class DialogueUI : MonoBehaviour
+public class DialogueUI : MonoBehaviour, IDataPersistence
 {
     [Header("Dialogue UI")]
     public CanvasGroup root;
@@ -32,6 +34,10 @@ public class DialogueUI : MonoBehaviour
     GameObject lastSelectedBtn;
 
     const string NONE = "none";
+
+    const string SCENE_IMAGE_PATH = "Assets/Arts/Story/Scenes/";
+
+    const string POTRAIT_IMAGE_PATH = "Assets/Arts/Story/Potraits/";
 
     public void OnEnable()
     {
@@ -159,45 +165,78 @@ public class DialogueUI : MonoBehaviour
     {
         continueHint.SetActive(true);
     }
+
     void UpdateSceneImage(string imageName)
     {
         Color sceneColor = sceneImage.color;
         if (imageName != NONE)
         {
-            sceneColor.a = 1;
-            sceneImage.sprite = Resources.Load<Sprite>($"Scenes/{imageName}");
+            sceneImage.enabled = true;
+            Addressables.LoadAssetAsync<Sprite>($"{SCENE_IMAGE_PATH}{imageName}").Completed +=
+                obj =>
+                {
+                    sceneImage.sprite = obj.Result;
+                };
         }
         else
         {
-            sceneColor.a = 0;
+            sceneImage.enabled = false;
+            sceneImage.sprite = null;
         }
         sceneImage.color = sceneColor;
     }
+
     void UpdatePortrait(string portraitName)
     {
-        if (portraitName == "none")
+        if (portraitName == NONE)
         {
             speakerImg.gameObject.SetActive(false);
             return;
         }
         speakerImg.gameObject.SetActive(true);
-        speakerImg.sprite = Resources.Load<Sprite>($"Potraits/{portraitName}");
+        Addressables.LoadAssetAsync<Sprite>($"{POTRAIT_IMAGE_PATH}{portraitName}").Completed += obj =>
+        {
+            speakerImg.sprite = obj.Result;
+        };
     }
+
     void HandleChoiceButtonsInteraction(bool open)
     {
         if (open)
         {
             lastSelectedBtn = EventSystem.current.currentSelectedGameObject;
-        } else
+        }
+        else
         {
             if (lastSelectedBtn)
                 EventSystem.current.SetSelectedGameObject(lastSelectedBtn);
             else
             {
-                GameObject firstBtn = choiceBtnContainer.GetComponentInChildren<Button>().gameObject;
-                EventSystem.current.SetSelectedGameObject(firstBtn);
+                GameObject firstBtn = choiceBtnContainer
+                    .GetComponentInChildren<Button>()
+                    ?.gameObject;
+                if (firstBtn)
+                    EventSystem.current.SetSelectedGameObject(firstBtn);
             }
         }
         choiceBtnContainer.gameObject.SetActive(!open);
+    }
+
+    public void SaveData(ref SaveData data)
+    {
+        data.lastSceneImage = sceneImage.sprite;
+    }
+
+    public void LoadData(SaveData data)
+    {
+        if(data.lastSceneImage != null)
+        {
+            sceneImage.enabled = true;
+            sceneImage.sprite = data.lastSceneImage;
+        }
+        else
+        {
+            sceneImage.enabled = false;
+        }
     }
 }
