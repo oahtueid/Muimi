@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Ink.Runtime;
-using TMPro;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public struct DialogueData
 {
@@ -27,17 +26,8 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
     public Action<DialogueData> OnProceedDialogue;
     public Action<string> OnChangeSceneImage;
     public Action<string> OnChangePortrait;
-    const string NONE = "none";
-    const string NARRATOR = "narrator";
-    const string POTRAIT_TAG = "potrait";
-    const string SPEAKER_TAG = "speaker";
-    const string EFFECT_TAG = "effect";
-    const string IMAGE_TAG = "image";
-    const string SOUND_TAG = "sound";
     AudioSource audioSource;
-
-    [SerializeField]
-    Image currentScene;
+    DialogueStateData currentState = new();
 
     void Awake()
     {
@@ -115,11 +105,12 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
             string tagValue = splitTag[1].Trim();
             switch (tagKey)
             {
-                case POTRAIT_TAG:
+                case StoryConstants.POTRAIT_TAG:
+                    currentState.potraitId = tagValue;
                     OnChangePortrait?.Invoke(tagValue);
                     break;
-                case SPEAKER_TAG:
-                    if (tagValue == NARRATOR)
+                case StoryConstants.SPEAKER_TAG:
+                    if (tagValue == StoryConstants.NARRATOR)
                     {
                         data.isNarrator = true;
                     }
@@ -129,20 +120,25 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
                         data.isNarrator = false;
                     }
                     break;
-                case EFFECT_TAG:
-                    if (tagValue != NONE)
+                case StoryConstants.EFFECT_TAG:
+                    if (tagValue != StoryConstants.NONE)
                     {
                         EffectManager.Instance.Play(tagValue);
                     }
                     else
                         EffectManager.Instance.StopAll();
                     break;
-                case IMAGE_TAG:
+                case StoryConstants.BACKGROUND_TAG:
+                    currentState.backgroundId = tagValue;
                     OnChangeSceneImage?.Invoke(tagValue);
                     break;
-                case SOUND_TAG:
-                    AudioClip clip = Resources.Load<AudioClip>($"Sounds/{tagValue}");
-                    audioSource.PlayOneShot(clip);
+                case StoryConstants.SFX_TAG:
+                    currentState.soundId = tagValue;
+                    Addressables.LoadAssetAsync<AudioClip>($"{StoryConstants.SFX_TAG}_{tagValue}").Completed +=
+                        obj =>
+                        {
+                            audioSource.PlayOneShot(obj.Result);
+                        };
                     break;
             }
         }
@@ -207,6 +203,7 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
             return;
         }
         data.currentStoryJson = currentStory.state.ToJson();
+        data.dialogueStateData = currentState;
     }
 
     public void LoadData(SaveData data)

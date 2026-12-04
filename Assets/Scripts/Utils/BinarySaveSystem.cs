@@ -2,13 +2,6 @@ using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 using System;
-[System.Serializable]
-public class SaveData
-{
-    public string currentStoryJson;
-    public long saveTime;
-    public Sprite lastSceneImage;
-}
 
 public static class BinarySaveSystem
 {

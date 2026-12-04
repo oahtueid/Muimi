@@ -12888,7 +12888,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   inkJson: {fileID: 4900000, guid: 88c903fc1e58a2546b7180a2f7845680, type: 3}
-  currentScene: {fileID: 1979484660}
 --- !u!82 &1525453825
 AudioSource:
   m_ObjectHideFlags: 0

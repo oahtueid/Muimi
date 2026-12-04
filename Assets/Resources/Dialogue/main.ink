@@ -4,7 +4,7 @@ EXTERNAL CompleteObjective(id)
 EXTERNAL StartMinigame(name)
 EXTERNAL PlayCutscene(name)
 \ #effect:flashback
-"Are you happy?" #speaker:??? #image:hidden_face.jpg
+"Are you happy?" #speaker:??? #bg:hidden_face
 "..." #speaker:me
 "What if you can start over?" #speaker:???
 \ #effect:wake_up
@@ -21,7 +21,7 @@ Look around, strange feeling bottle up in me
 
 "MOKUSA, GET UP! Ann-chan comes" #speaker:??? #effect:loud
 !?
-#sound:bang #image:none
+#sfx:bang #bg:none
 ~PlayCutscene("AnnComing")
 ~ AddObjective(1)
 "Morningg! Get all ready?" #speaker:???
@@ -44,15 +44,15 @@ Still feeling exhausted, I offered a faint greeting in return. But… who is she
     -> hideAnnAndNotGoToSchool
 
 = School
-// "Lucky we get it in time" #speaker:Ann #image:none
-// "*Ring ring" #sound:bell
+// "Lucky we get it in time" #speaker:Ann #bg:none
+// "*Ring ring" #sfx:bell
 // "Why are you still standing there, dont tell me you forgot your seat too? Here, next to me" #speaker:Ann
 // "What is it guys?" #speaker:???
 // "She's today not feeling really well" #speaker:Ann
 // "Are you alright, we're going to have test soon. can you do it?" #speaker:???
 // "Dont worry. I think i'll be alright"
 // "Yeah, that's really just you" #speaker:???
-// "*Ring ring" #sound:bell
+// "*Ring ring" #sfx:bell
 // "Right. As announce last week, today we'll have a test, close all your books please"
 The new school didn’t have many trees yet, so the courtyard was always bathed in sunlight—especially in the afternoon. There were three buildings, but only one contained classrooms; since it was only two stories high, the different grade levels had to split the day, attending in either the morning or afternoon shifts. I recognized this place—I had definitely studied here before. I followed Ann into the classroom—the first one in the row on the first floor. Ann and I sat side-by-side at the fourth desk in the second row from the door. To my surprise, I was able to find my seat without having to ask anyone; perhaps this is what they call "muscle memory."
 Not long after we arrived, the bell rang for class to begin. The boy sitting in front of us turned around.
@@ -149,7 +149,7 @@ We stared at each other.
 
 
 === MusicClub ===
-Play music? #image:none
+Play music? #bg:none
 + [Yes]
     ~StartMinigame("Rhythm")
     ->DONE

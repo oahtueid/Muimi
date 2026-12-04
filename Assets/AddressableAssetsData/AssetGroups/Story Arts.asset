@@ -16,12 +16,12 @@ MonoBehaviour:
   m_GUID: f2522f18c61622a4fa9aa47f36f33c53
   m_SerializeEntries:
   - m_GUID: 88c5814f4d843834f8727e34000538a2
-    m_Address: Assets/Arts/Story/Scenes/ceiling.jpg
+    m_Address: bg_ceiling
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d70632164e90d8b4a9eb26f5b45f05f1
-    m_Address: Assets/Arts/Story/Scenes/hidden_face.jpg
+    m_Address: bg_hidden_face
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
