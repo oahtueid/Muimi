@@ -33,12 +33,6 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
     SlidingText currentText;
     GameObject lastSelectedBtn;
 
-    const string NONE = "none";
-
-    const string SCENE_IMAGE_PATH = "Assets/Arts/Story/Scenes/";
-
-    const string POTRAIT_IMAGE_PATH = "Assets/Arts/Story/Potraits/";
-
     public void OnEnable()
     {
         DialogueManager.Instance.OnEnterDialogue += Show;
@@ -46,7 +40,7 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
         DialogueManager.Instance.OnAdvanceInput += HandleAdvanceInput;
         DialogueManager.Instance.OnProceedDialogue += ProceedDialogue;
         DialogueManager.Instance.OnChangePortrait += UpdatePortrait;
-        DialogueManager.Instance.OnChangeSceneImage += UpdateSceneImage;
+        DialogueManager.Instance.OnChangeSceneImage += UpdateBackground;
         contentText.OnFinishTyping += DisplayContinueHint;
         narratorText.OnFinishTyping += DisplayContinueHint;
         MenuManager.Instance.OnOpenMenu += HandleChoiceButtonsInteraction;
@@ -59,7 +53,7 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
         DialogueManager.Instance.OnAdvanceInput -= HandleAdvanceInput;
         DialogueManager.Instance.OnProceedDialogue -= ProceedDialogue;
         DialogueManager.Instance.OnChangePortrait -= UpdatePortrait;
-        DialogueManager.Instance.OnChangeSceneImage -= UpdateSceneImage;
+        DialogueManager.Instance.OnChangeSceneImage -= UpdateBackground;
         contentText.OnFinishTyping -= DisplayContinueHint;
         narratorText.OnFinishTyping -= DisplayContinueHint;
         MenuManager.Instance.OnOpenMenu -= HandleChoiceButtonsInteraction;
@@ -166,13 +160,12 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
         continueHint.SetActive(true);
     }
 
-    void UpdateSceneImage(string imageName)
+    void UpdateBackground(string backgroundId)
     {
-        Color sceneColor = sceneImage.color;
-        if (imageName != NONE)
+        if (backgroundId != StoryConstants.NONE && backgroundId != null)
         {
             sceneImage.enabled = true;
-            Addressables.LoadAssetAsync<Sprite>($"{SCENE_IMAGE_PATH}{imageName}").Completed +=
+            Addressables.LoadAssetAsync<Sprite>($"{StoryConstants.BACKGROUND_TAG}_{backgroundId}").Completed +=
                 obj =>
                 {
                     sceneImage.sprite = obj.Result;
@@ -183,18 +176,17 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
             sceneImage.enabled = false;
             sceneImage.sprite = null;
         }
-        sceneImage.color = sceneColor;
     }
 
-    void UpdatePortrait(string portraitName)
+    void UpdatePortrait(string portraitId)
     {
-        if (portraitName == NONE)
+        if (portraitId == StoryConstants.NONE || portraitId == "")
         {
             speakerImg.gameObject.SetActive(false);
             return;
         }
         speakerImg.gameObject.SetActive(true);
-        Addressables.LoadAssetAsync<Sprite>($"{POTRAIT_IMAGE_PATH}{portraitName}").Completed += obj =>
+        Addressables.LoadAssetAsync<Sprite>($"{StoryConstants.POTRAIT_TAG}_{portraitId}").Completed += obj =>
         {
             speakerImg.sprite = obj.Result;
         };
@@ -222,21 +214,14 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
         choiceBtnContainer.gameObject.SetActive(!open);
     }
 
-    public void SaveData(ref SaveData data)
-    {
-        data.lastSceneImage = sceneImage.sprite;
-    }
+    public void SaveData(ref SaveData data) { }
 
     public void LoadData(SaveData data)
     {
-        if(data.lastSceneImage != null)
+        if (data.dialogueStateData != null)
         {
-            sceneImage.enabled = true;
-            sceneImage.sprite = data.lastSceneImage;
-        }
-        else
-        {
-            sceneImage.enabled = false;
+            UpdateBackground(data.dialogueStateData.backgroundId);
+            UpdatePortrait(data.dialogueStateData.potraitId);
         }
     }
 }

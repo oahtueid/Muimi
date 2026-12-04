@@ -38,6 +38,7 @@ public class SavedDataSlot : MonoBehaviour
         }
         else
         {
+            MenuManager.Instance.Continue();
             DataManager.Instance.Load(slot);
         }
     }
