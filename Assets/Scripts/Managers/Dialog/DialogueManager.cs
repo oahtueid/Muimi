@@ -208,6 +208,7 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
 
     public void LoadData(SaveData data)
     {
+        currentState = data.dialogueStateData;
         if (data.currentStoryJson == "")
             return;
 

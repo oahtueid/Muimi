@@ -97,7 +97,8 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
         {
             narratorBackground.gameObject.SetActive(true);
             speakerCG.gameObject.SetActive(false);
-            Hide();
+            root.gameObject.SetActive(false);
+            sceneImage.gameObject.SetActive(false);
             currentText = narratorText;
         }
         else
@@ -165,11 +166,12 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
         if (backgroundId != StoryConstants.NONE && backgroundId != null)
         {
             sceneImage.enabled = true;
-            Addressables.LoadAssetAsync<Sprite>($"{StoryConstants.BACKGROUND_TAG}_{backgroundId}").Completed +=
-                obj =>
-                {
-                    sceneImage.sprite = obj.Result;
-                };
+            Addressables
+                .LoadAssetAsync<Sprite>($"{StoryConstants.BACKGROUND_TAG}_{backgroundId}")
+                .Completed += obj =>
+            {
+                sceneImage.sprite = obj.Result;
+            };
         }
         else
         {
@@ -186,7 +188,9 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
             return;
         }
         speakerImg.gameObject.SetActive(true);
-        Addressables.LoadAssetAsync<Sprite>($"{StoryConstants.POTRAIT_TAG}_{portraitId}").Completed += obj =>
+        Addressables
+            .LoadAssetAsync<Sprite>($"{StoryConstants.POTRAIT_TAG}_{portraitId}")
+            .Completed += obj =>
         {
             speakerImg.sprite = obj.Result;
         };
