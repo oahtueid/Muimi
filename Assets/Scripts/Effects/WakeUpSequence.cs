@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
@@ -18,8 +19,7 @@ public class WakeUpSequence : Effect
     LensDistortion lensDistortion;
     ColorAdjustments colorAdjustments;
     public AnimationCurve eyeOpenCurves;
-    public Sprite sceneWhenOpenEye;
-    public Image imageScene;
+    public string sceneWhenOpenEyeId;
 
     void Start()
     {
@@ -69,9 +69,9 @@ public class WakeUpSequence : Effect
         glitchVolume.weight = 0;
 
         eyeBlinkMaterial.SetFloat(EYE_OPEN, 0f);
-        if (imageScene != null && sceneWhenOpenEye != null)
+        if (sceneWhenOpenEyeId != null)
         {
-            imageScene.sprite = sceneWhenOpenEye;
+            DialogueManager.Instance.ChangeBackground(sceneWhenOpenEyeId);
         }
         yield return new WaitForSeconds(0.5f);
 

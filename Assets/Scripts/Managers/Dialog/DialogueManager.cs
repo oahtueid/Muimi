@@ -129,16 +129,16 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
                         EffectManager.Instance.StopAll();
                     break;
                 case StoryConstants.BACKGROUND_TAG:
-                    currentState.backgroundId = tagValue;
-                    OnChangeSceneImage?.Invoke(tagValue);
+                    ChangeBackground(tagValue);
                     break;
                 case StoryConstants.SFX_TAG:
                     currentState.soundId = tagValue;
-                    Addressables.LoadAssetAsync<AudioClip>($"{StoryConstants.SFX_TAG}_{tagValue}").Completed +=
-                        obj =>
-                        {
-                            audioSource.PlayOneShot(obj.Result);
-                        };
+                    Addressables
+                        .LoadAssetAsync<AudioClip>($"{StoryConstants.SFX_TAG}_{tagValue}")
+                        .Completed += obj =>
+                    {
+                        audioSource.PlayOneShot(obj.Result);
+                    };
                     break;
             }
         }
@@ -228,5 +228,11 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
         {
             OnExitDialogue?.Invoke();
         }
+    }
+
+    public void ChangeBackground(string backgroundId)
+    {
+        currentState.backgroundId = backgroundId;
+        OnChangeSceneImage?.Invoke(backgroundId);
     }
 }

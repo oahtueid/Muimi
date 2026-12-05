@@ -13,6 +13,7 @@ EXTERNAL PlayCutscene(name)
 
 === Day1 ===
 = Scene1
+#bg:ceiling
 
 "Strange dream" #speaker:me #effect:none
 
