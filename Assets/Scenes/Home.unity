@@ -7097,6 +7097,7 @@ GameObject:
   - component: {fileID: 694962722}
   - component: {fileID: 694962721}
   - component: {fileID: 694962720}
+  - component: {fileID: 694962723}
   m_Layer: 5
   m_Name: DatasContainer
   m_TagString: Untagged
@@ -7140,7 +7141,7 @@ MonoBehaviour:
   m_Content: {fileID: 1717621232}
   m_Horizontal: 0
   m_Vertical: 1
-  m_MovementType: 1
+  m_MovementType: 2
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
@@ -7193,6 +7194,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 694962718}
   m_CullTransparentMesh: 1
+--- !u!114 &694962723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 694962718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b2093d30329e014ca2b36cef604b457, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityEngine.UI.Extensions.UIScrollToSelection
+  scrollDirection: 0
+  scrollSpeed: 20
+  cancelScrollOnInput: 0
+  cancelScrollKeycodes: 
 --- !u!1 &708878291
 GameObject:
   m_ObjectHideFlags: 0
