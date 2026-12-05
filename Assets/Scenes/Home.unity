@@ -7056,8 +7056,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  sceneWhenOpenEye: {fileID: -3231186124988075587, guid: 88c5814f4d843834f8727e34000538a2, type: 3}
-  imageScene: {fileID: 1979484660}
+  sceneWhenOpenEyeId: ceiling
 --- !u!114 &673671994
 MonoBehaviour:
   m_ObjectHideFlags: 0
