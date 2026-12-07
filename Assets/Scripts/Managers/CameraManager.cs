@@ -4,34 +4,27 @@ using UnityEngine;
 public class CameraManager : PersistentManager<CameraManager>
 {
     [SerializeField]
-    Collider2D confiner;
+    CinemachineConfiner2D confiner;
+    [SerializeField]
     CinemachineVirtualCameraBase cinemachineVirtualCamera;
-
-    void Start()
+    void Awake()
     {
-        cinemachineVirtualCamera = FindAnyObjectByType<CinemachineVirtualCameraBase>();
-        if (cinemachineVirtualCamera == null)
-        {
-            Debug.LogError("Cinemachine not found");
-        }
+        confiner = cinemachineVirtualCamera.GetComponent<CinemachineConfiner2D>();
     }
 
-    public void ChangeScene(Vector2 pos, Collider2D confiner)
+    public void ChangeScene(Vector2 pos, Collider2D dest)
     {
-        cinemachineVirtualCamera = FindAnyObjectByType<CinemachineVirtualCameraBase>();
-        if (cinemachineVirtualCamera == null)
+        if (confiner == null)
         {
-            Debug.LogError("Cinemachine not found");
+            Debug.LogError("Cinemachine confiner 2d not found");
         }
 
         // cinemachineVirtualCamera.transform.position = pos;
-        this.confiner = confiner;
-        cinemachineVirtualCamera.GetComponent<CinemachineConfiner2D>().BoundingShape2D = confiner;
+        confiner.BoundingShape2D = dest;
     }
 
     public void SetActiveCinemachineCamera(bool value)
     {
-        cinemachineVirtualCamera = FindAnyObjectByType<CinemachineVirtualCameraBase>();
         if (cinemachineVirtualCamera == null)
         {
             Debug.LogError("Cinemachine not found");

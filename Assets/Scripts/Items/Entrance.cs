@@ -3,30 +3,66 @@ using UnityEngine;
 
 public class Entrance : MonoBehaviour
 {
-    public Transform destination;
-    public Collider2D confiner;
+    [SerializeField]
+    Transform destination;
+
+    [SerializeField]
+    Collider2D confiner;
+
+    [SerializeField]
+    Direction direction;
+
+    [SerializeField]
+    float moveDistance = 2.0f;
+
+    enum Direction
+    {
+        Up,
+        Down,
+        Left,
+        Right,
+        Teleport,
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Player player = other.GetComponent<Player>();
-        if (player)
+        if (other.CompareTag("Player"))
         {
-                    MoveToDestination(player);
-
-            // EffectManager.Instance.Play(
-            //     "fade",
-            //     () =>
-            //     {
-            //         MoveToDestination(player);
-            //     }
-            // );
+            EffectManager.Instance.Play(
+                "fade",
+                () =>
+                {
+                    MoveToDestination(other.gameObject);
+                    CameraManager.Instance.ChangeScene(destination.position, confiner);
+                }
+            );
         }
     }
 
-    void MoveToDestination(Player player)
+    void MoveToDestination(GameObject player)
     {
-        player.transform.position = destination.position;
-        CameraManager.Instance.ChangeScene(destination.position, confiner);
+        if (direction == Direction.Teleport)
+        {
+            player.transform.position = destination.position;
+            return;
+        }
+        Vector2 newPos = player.transform.position;
+        switch (direction)
+        {
+            case Direction.Up:
+                newPos.y += moveDistance;
+                break;
+            case Direction.Down:
+                newPos.y -= moveDistance;
+                break;
+            case Direction.Left:
+                newPos.x = moveDistance;
+                break;
+            case Direction.Right:
+                newPos.x += moveDistance;
+                break;
+        }
+        player.transform.position = newPos;
     }
 }
 

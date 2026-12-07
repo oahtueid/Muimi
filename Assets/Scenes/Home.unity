@@ -4093,6 +4093,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mirror
   item: {fileID: 0}
   scene2Trigger: {fileID: 370414040}
+--- !u!1 &198929096
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 198929097}
+  m_Layer: 0
+  m_Name: ======Effects======
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &198929097
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 198929096}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.15584, y: 14.65923, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &215018353 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3166474053177526017, guid: 8b60315d8cb0f554f936e79145c916a1, type: 3}
@@ -4313,7 +4344,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8ff4bdfaf6ec70d439201f881e41e85c, type: 2}
   - {fileID: 11400000, guid: a59ced029322ab7428ddb1a63cb46b0f, type: 2}
   - {fileID: 11400000, guid: e555443eb1328064c8e94e745537fad6, type: 2}
-  currentStory: main
+  currentStory: 
   currentSection: 
   examOnDaysList:
   - day: 1
@@ -5501,6 +5532,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClassRoomEntrance
   destination: {fileID: 477569802}
   confiner: {fileID: 477569804}
+  direction: 0
+  moveDistance: 0
 --- !u!61 &477569804
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5617,7 +5650,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 4.066965}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -5627,7 +5660,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 25.145206, y: 7.4272194}
+  m_Size: {x: 25.145206, y: 15.56115}
   m_EdgeRadius: 0
 --- !u!1 &503676438
 GameObject:
@@ -6280,7 +6313,7 @@ GameObject:
   m_Layer: 0
   m_Name: Entrance
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -6313,6 +6346,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Entrance
   destination: {fileID: 1652946842}
   confiner: {fileID: 147625411}
+  direction: 4
+  moveDistance: 0
 --- !u!61 &593185656
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7303,7 +7338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
-  BoundingShape2D: {fileID: 0}
+  BoundingShape2D: {fileID: 497876612}
   Damping: 0.5
   SlowingDistance: 5
   OversizeWindow:
@@ -7405,6 +7440,37 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 916063066254131418, guid: 1465ab481a15d004eb62c6b796941d4d, type: 3}
   m_PrefabInstance: {fileID: 744842647}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &712466084
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 712466085}
+  m_Layer: 0
+  m_Name: =====Managers=====
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &712466085
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712466084}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.15584, y: 14.65923, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &713226472
 GameObject:
   m_ObjectHideFlags: 0
@@ -10443,6 +10509,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 435476249}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1257521445
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1257521446}
+  m_Layer: 0
+  m_Name: ======GUI======
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1257521446
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257521445}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.15584, y: 14.65923, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1287918410
 GameObject:
   m_ObjectHideFlags: 0
@@ -11868,7 +11965,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93cc57a90b7558342bc8f78d98776f06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fade
-  duration: 1.2
+  duration: 1.5
   transition: {fileID: 1382615810}
   image: {fileID: 1382615811}
 --- !u!1 &1397920792
@@ -13844,7 +13941,7 @@ GameObject:
   m_Layer: 0
   m_Name: Dest
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -13857,7 +13954,7 @@ Transform:
   m_GameObject: {fileID: 1652946841}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.85, y: 6.17, z: 0}
+  m_LocalPosition: {x: 14.3, y: 6.17, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15412,6 +15509,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1959831749}
   m_CullTransparentMesh: 1
+--- !u!1 &1960153052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1960153053}
+  m_Layer: 0
+  m_Name: ======Game Screen======
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1960153053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960153052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.15584, y: 14.65923, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1971819587
 GameObject:
   m_ObjectHideFlags: 0
@@ -20683,6 +20811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraManager
   confiner: {fileID: 0}
+  cinemachineVirtualCamera: {fileID: 709131172}
 --- !u!114 &2069000214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21573,17 +21702,21 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 435476249}
-  - {fileID: 619394802}
-  - {fileID: 851699831}
-  - {fileID: 721082995}
   - {fileID: 1073475620}
-  - {fileID: 1048297478}
-  - {fileID: 284871}
-  - {fileID: 1186082807}
-  - {fileID: 2069000209}
+  - {fileID: 435476249}
+  - {fileID: 198929097}
+  - {fileID: 619394802}
   - {fileID: 806502119}
   - {fileID: 1527923178}
-  - {fileID: 1180620443}
+  - {fileID: 1257521446}
+  - {fileID: 851699831}
+  - {fileID: 721082995}
+  - {fileID: 1048297478}
   - {fileID: 2096050539}
+  - {fileID: 712466085}
+  - {fileID: 2069000209}
+  - {fileID: 1960153053}
+  - {fileID: 284871}
+  - {fileID: 1186082807}
+  - {fileID: 1180620443}
   - {fileID: 38027880}
