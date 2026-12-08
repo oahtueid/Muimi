@@ -2218,28 +2218,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: EndTable_Up
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 256
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 42d9375ab53cc7d439d3ea3afda8d0fc
-      internalID: 1156381647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Soap
       rect:
         serializedVersion: 2
@@ -2565,28 +2543,6 @@ TextureImporter:
       bones: []
       spriteID: 61c26105369fedb4a8b80c76eb760ffe
       internalID: -1087853559
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: EndTable_Down
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 224
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f11ce5cd75101d40b07c2ac18be8ac9
-      internalID: -1027488578
       vertices: []
       indices: 
       edges: []
@@ -2995,8 +2951,8 @@ TextureImporter:
         y: 160
         width: 32
         height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3049,28 +3005,6 @@ TextureImporter:
       bones: []
       spriteID: 35e333243bf334d45b00e2225b7389e3
       internalID: -47177544
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BedSingleAlt_Up
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 160
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b399b36683b21174e9f173c5712616fd
-      internalID: 47917654
       vertices: []
       indices: 
       edges: []
@@ -3384,28 +3318,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BedSingleAlt_Mid
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 128
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 23d4f8f7ad9d54e45a10031966941afa
-      internalID: 1794660311
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: BedDoubleAlt_MidLeft
       rect:
         serializedVersion: 2
@@ -3687,28 +3599,6 @@ TextureImporter:
       bones: []
       spriteID: 613b15a916d1d2d498f72c667999faf0
       internalID: 354410917
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BedSingleAlt_Down
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 96
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65f7147c2ed21d94ebf1f9502e88dd08
-      internalID: -1290980248
       vertices: []
       indices: 
       edges: []
@@ -4549,6 +4439,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: desk
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 224
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97728a2c567d12d48bda596a33662bcd
+      internalID: -814751957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bed
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 96
+        width: 32
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2069bb6864330554ba5595d33090d24d
+      internalID: 2136824536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -4757,6 +4691,8 @@ TextureImporter:
       Window1_Up: -855019213690991407
       Window2_Down: -1681739238
       Window3: -3148968469415214026
+      bed: 2136824536
+      desk: -814751957
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
