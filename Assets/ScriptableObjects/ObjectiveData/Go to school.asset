@@ -13,10 +13,8 @@ MonoBehaviour:
   m_Name: Go to school
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveData
   id: 2
-  description: Go to club
-  target: {fileID: 11400000, guid: 1d6e8c733d63d114ea73b5242938515a, type: 2}
+  description: Go to School
+  target: {fileID: 11400000, guid: c892a1244b1dbf04c912064a2faed100, type: 2}
   objectiveType: 0
   hideObjectAfterCompleted: 0
-  OnCompleted:
-  - {fileID: 11400000, guid: f5fe82c81d739f14ab8e67c2327a2d67, type: 2}
-  - {fileID: 11400000, guid: 31da0cf299a06fe4a8882289b3281391, type: 2}
+  OnCompleted: []

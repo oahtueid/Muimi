@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: WentToSChool
   m_EditorClassIdentifier: Assembly-CSharp::FlagCondition
   flag: {fileID: 11400000, guid: 8538192ef841f8a4ba93d36dc24e2e68, type: 2}
-  invert: 0
+  invert: 1

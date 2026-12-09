@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveData
   id: 1
   description: Use laptop
-  isCompleted: 1
-  triggerTargetName: Bed
-  triggerType: 1
+  target: {fileID: 0}
+  objectiveType: 1
+  hideObjectAfterCompleted: 0
+  OnCompleted: []
