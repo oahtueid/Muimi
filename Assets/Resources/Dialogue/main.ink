@@ -65,7 +65,7 @@ Not long after we arrived, the bell rang for class to begin. The boy sitting in 
 I nodded. I was quite confident in my English; a standard classroom test wouldn’t be an issue at all.
 …
 He really was Kento—I had definitely been in class with him before. And the other students looked incredibly familiar, too. Perhaps my memories weren’t entirely gone; maybe they could still be recovered.
-*Bing-bong.*
+Bing-bong.*
 The bell rang, signaling the end of the homeroom period. It was almost time for the test. Once the papers had been handed out and the teacher had finished explaining the exam, the bell rang once more—this time, marking the start of the test.
 -> END
 = AfterExam1
