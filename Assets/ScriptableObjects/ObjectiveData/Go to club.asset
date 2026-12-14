@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44f7f7da4662b9249b745be02a041ffb, type: 3}
   m_Name: Go to club
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveData
-  id: 3
+  id: 2
   description: Go to Club
   target: {fileID: 11400000, guid: 1d6e8c733d63d114ea73b5242938515a, type: 2}
   objectiveType: 0

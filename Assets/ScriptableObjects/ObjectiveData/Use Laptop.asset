@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44f7f7da4662b9249b745be02a041ffb, type: 3}
   m_Name: Use Laptop
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveData
-  id: 1
+  id: 3
   description: Use laptop
   target: {fileID: 0}
   objectiveType: 1
