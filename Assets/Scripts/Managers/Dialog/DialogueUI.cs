@@ -74,6 +74,7 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
     {
         root.gameObject.SetActive(false);
         sceneImage.gameObject.SetActive(false);
+        continueHint.SetActive(false);
         InputStateManager.Instance.PopState();
     }
 
@@ -106,7 +107,7 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
             narratorBackground.gameObject.SetActive(false);
             speakerCG.gameObject.SetActive(true);
             currentText = contentText;
-            speaker.text = data.speakerName;
+            speaker.text = data.speakerName != StoryConstants.NONE ? data.speakerName : "";
         }
         if (data.content != "")
         {

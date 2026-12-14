@@ -24,7 +24,6 @@ Look around, strange feeling bottle up in me
 !?
 #sfx:bang #bg:none
 ~PlayCutscene("AnnComing")
-~ AddObjective(1)
 "Morningg! Get all ready?" #speaker:???
 
 "... hello"
@@ -56,6 +55,8 @@ Still feeling exhausted, I offered a faint greeting in return. But… who is she
 // "*Ring ring" #sfx:bell
 // "Right. As announce last week, today we'll have a test, close all your books please"
 The new school didn’t have many trees yet, so the courtyard was always bathed in sunlight—especially in the afternoon. There were three buildings, but only one contained classrooms; since it was only two stories high, the different grade levels had to split the day, attending in either the morning or afternoon shifts. I recognized this place—I had definitely studied here before. I followed Ann into the classroom—the first one in the row on the first floor. Ann and I sat side-by-side at the fourth desk in the second row from the door. To my surprise, I was able to find my seat without having to ask anyone; perhaps this is what they call "muscle memory."
+-> END
+= Class
 Not long after we arrived, the bell rang for class to begin. The boy sitting in front of us turned around.
 "Hello. Did you study?" he asked, looking quite relaxed. I knew him. He was…
 "Morning, Kento. I studied a bit. Mokusa didn’t even remember there was a test today!"
@@ -67,6 +68,7 @@ I nodded. I was quite confident in my English; a standard classroom test wouldn�
 He really was Kento—I had definitely been in class with him before. And the other students looked incredibly familiar, too. Perhaps my memories weren’t entirely gone; maybe they could still be recovered.
 Bing-bong.*
 The bell rang, signaling the end of the homeroom period. It was almost time for the test. Once the papers had been handed out and the teacher had finished explaining the exam, the bell rang once more—this time, marking the start of the test.
+~ StartMinigame("Exam")
 -> END
 = AfterExam1
 As the test concluded and all papers were submitted, the class said goodbye to the teacher, and everyone began comparing their answers.
@@ -82,7 +84,7 @@ As the test concluded and all papers were submitted, the class said goodbye to t
 "Nooo!"
 "Better luck next time."
 One soldier down. As for me, I started checking my answers with Kento and Ann.
-
+~ AddObjective(2)
 ->END
 -> END
 
@@ -106,7 +108,7 @@ Opening up to her helped me calm down a bit. I’m glad I decided to tell her.
 "Ah." Suddenly, as if something just occurred to her, Ann turned toward me, looking a bit hesitant.
 "Oh, wait—we have our final English exam coming up..."
 "EH!?"
-~ AddObjective(2)
+~ AddObjective(1)
 -> END
 
 === hideAnnAndGoToSchool ===
@@ -130,7 +132,7 @@ We stared at each other.
 "Don't mention it! We’re best friends, after all."
 "And just in case you’re still not quite awake—the test is during the first period, by the way."
 "..."
-~ AddObjective(2)
+~ AddObjective(1)
 -> END
 
 === hideAnnAndNotGoToSchool ===

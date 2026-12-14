@@ -1,7 +1,7 @@
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class CameraManager : PersistentManager<CameraManager>
+public class CameraManager : PersistentManager<CameraManager>, IDataPersistence
 {
     [SerializeField]
     CinemachineConfiner2D confiner;
@@ -9,6 +9,7 @@ public class CameraManager : PersistentManager<CameraManager>
     CinemachineVirtualCameraBase cinemachineVirtualCamera;
     void Awake()
     {
+        if(cinemachineVirtualCamera)
         confiner = cinemachineVirtualCamera.GetComponent<CinemachineConfiner2D>();
     }
 
@@ -30,5 +31,15 @@ public class CameraManager : PersistentManager<CameraManager>
             Debug.LogError("Cinemachine not found");
         }
         cinemachineVirtualCamera.enabled = value;
+    }
+
+    public void SaveData(ref SaveData data)
+    {
+        data.cameraConfiner = confiner.BoundingShape2D;
+    }
+
+    public void LoadData(SaveData data)
+    {
+        confiner.BoundingShape2D = data.cameraConfiner;
     }
 }

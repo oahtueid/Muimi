@@ -184,6 +184,11 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
                 {
                     SceneManager.LoadScene("Rhythm");
                 }
+                if (name == "Exam")
+                {
+                    Debug.Log("play exam game");
+                    SceneManager.LoadScene("Exercise");
+                }
             }
         );
         currentStory.BindExternalFunction(

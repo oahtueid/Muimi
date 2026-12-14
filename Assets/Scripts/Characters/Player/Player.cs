@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player : PersistentManager<Player>
+public class Player : PersistentManager<Player>, IDataPersistence
 {
     // Move
     private Vector2 moveInput;
@@ -151,5 +151,15 @@ public class Player : PersistentManager<Player>
     void HideInteractHint()
     {
         hintUI.SetActive(false);
+    }
+
+    public void SaveData(ref SaveData data)
+    {
+        data.playerPosition = transform.position;
+    }
+
+    public void LoadData(SaveData data)
+    {
+        transform.position = data.playerPosition;
     }
 }
