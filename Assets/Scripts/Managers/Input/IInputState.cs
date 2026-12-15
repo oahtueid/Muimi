@@ -250,7 +250,7 @@ public abstract class MinigameState : BaseInputState
     }
     public void OnSubmit(InputAction.CallbackContext ctx)
     {
-        MinigameManager.Instance.OnSubmit();
+        MinigameManager.Instance.OnExitMinigame();
     }
 }
 public class RythmMinigameState : MinigameState

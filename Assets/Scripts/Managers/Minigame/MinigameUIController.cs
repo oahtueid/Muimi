@@ -12,6 +12,8 @@ public class MinigameUIController : MonoBehaviour
     [Header("In-Game HUD")]
     [SerializeField]
     TextMeshProUGUI timeLeftText;
+    [SerializeField]
+    Slider timeSlider;
 
     [SerializeField]
     TextMeshProUGUI currentScoreText;
@@ -50,6 +52,11 @@ public class MinigameUIController : MonoBehaviour
     {
         resultPanel.SetActive(false);
         goBackGuideText.gameObject.SetActive(false);
+        if(timeSlider != null)
+        {
+            timeSlider.maxValue = MinigameManager.Instance.gameData.timeLimit;
+            timeSlider.minValue = 0;
+        }
     }
 
     void OnEnable()
@@ -84,6 +91,7 @@ public class MinigameUIController : MonoBehaviour
         int seconds = Mathf.FloorToInt(time % 60);
         string currentTimeLeft = string.Format("{0:00}:{1:00}", minutes, seconds);
         timeLeftText.text = currentTimeLeft;
+        if(timeSlider != null)timeSlider.value = time;
     }
 
     void DisplayScore(int score)
@@ -97,6 +105,7 @@ public class MinigameUIController : MonoBehaviour
     {
         if(currentScoreText != null) currentScoreText.gameObject.SetActive(false);
         if(timeLeftText != null) timeLeftText.gameObject.SetActive(false);
+        if(timeSlider != null) timeSlider.gameObject.SetActive(false);
         if (resultPanel == null)
             return;
         resultPanel.SetActive(true);

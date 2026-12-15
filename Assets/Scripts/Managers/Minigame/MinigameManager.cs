@@ -141,7 +141,7 @@ public class MinigameManager : SceneManager<MinigameManager>
         Time.timeScale = 1;
     }
 
-    public void OnSubmit()
+    public void OnExitMinigame()
     {
         if (CurrentState != GameState.Completed || !IsResultShown)
             return;
@@ -154,5 +154,9 @@ public class MinigameManager : SceneManager<MinigameManager>
     {
         CurrentState = state;
         OnGameStateChanged?.Invoke(CurrentState);
+    }
+    public void SetTimeLimit(float time)
+    {
+        currentTimeLeft = time;
     }
 }

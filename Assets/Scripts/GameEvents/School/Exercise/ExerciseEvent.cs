@@ -7,48 +7,22 @@ public class ExerciseEvent : MonoBehaviour
 {
     [SerializeField]
     ExamData examData;
-    float time;
-
-    [SerializeField]
-    Slider timeSlider;
-
-    [SerializeField]
-    TextMeshProUGUI timeLeftText;
 
     [SerializeField]
     TextMeshProUGUI questionText;
 
     [SerializeField]
     Transform answersContainer;
-    int totalScore = 0;
     int currentQuestionIdx = 0;
-    bool isFinish = false;
-
     void Awake()
     {
         examData = GameManager.Instance.GetExamOnDay(TimeManager.Instance.CurrentDay);
-        time = examData.timeLimit;
-        timeSlider.maxValue = examData.timeLimit;
-        timeSlider.minValue = 0;
     }
 
     void Start()
     {
+        InputStateManager.Instance.PushState(new RythmMinigameState());
         DisplayQuestion(examData.questions[currentQuestionIdx]);
-    }
-
-    void Update()
-    {
-        if (!isFinish)
-        {
-            if (time > 0)
-            {
-                time -= Time.deltaTime;
-                DisplayTime(time);
-            }
-            else
-                DisplayTime(0);
-        }
     }
 
     void DisplayQuestion(Question ques)
@@ -103,26 +77,14 @@ public class ExerciseEvent : MonoBehaviour
 
     void PlusScore(int score)
     {
-        totalScore += score;
-    }
-
-    void DisplayTime(float time)
-    {
-        int minutes = Mathf.FloorToInt(time / 60);
-        int seconds = Mathf.FloorToInt(time % 60);
-        string currentTimeLeft = string.Format("{0:00}:{1:00}", minutes, seconds);
-        timeLeftText.text = currentTimeLeft;
-        timeSlider.value = time;
+        MinigameManager.Instance.AddScore(score, false);
     }
 
     void Finish()
     {
-        isFinish = true;
-        questionText.text = "Score: " + totalScore;
         ResetAnswer();
-        timeSlider.gameObject.SetActive(false);
-        timeLeftText.text = "";
-        PlayerStat.Instance.UpdateStatus(StatType.Intelligence, totalScore);
-        EventManager.Instance.RunNextEvent(Location.School);
+        questionText.text = "";
+        MinigameManager.Instance.CompleteGame();
+
     }
 }

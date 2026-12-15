@@ -7,7 +7,6 @@ using UnityEngine;
 public class ExamData : ScriptableObject
 {
     public List<Question> questions;
-    public float timeLimit = 50f;
 }
 
 [Serializable]
