@@ -15,7 +15,7 @@ public class ObjectiveState
     }
 }
 
-public class ObjectiveManager : PersistentManager<ObjectiveManager>
+public class ObjectiveManager : SceneManager<ObjectiveManager>
 {
     [SerializeField]
     List<ObjectiveState> objectiveDatas;
@@ -29,7 +29,7 @@ public class ObjectiveManager : PersistentManager<ObjectiveManager>
     GameObject objectivePrefab;
     List<Objective> objectiveUIs = new();
 
-    void Awake()
+    protected override void OnAwake()
     {
         objectiveMap = new Dictionary<string, ObjectiveState>();
         currentObjectives = new Dictionary<string, ObjectiveState>();

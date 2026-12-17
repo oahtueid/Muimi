@@ -67,6 +67,7 @@ public class SceneManager<T> : MonoBehaviour
             return;
         }
         instance = (T)this;
+        OnAwake();
     }
     protected virtual void OnDestroy()
     {
@@ -75,4 +76,5 @@ public class SceneManager<T> : MonoBehaviour
             instance = null;
         }
     }
+    protected virtual void OnAwake() { }
 }

@@ -26,11 +26,10 @@ public class CameraManager : PersistentManager<CameraManager>, IDataPersistence
 
     public void SetActiveCinemachineCamera(bool value)
     {
-        if (cinemachineVirtualCamera == null)
+        if (cinemachineVirtualCamera != null)
         {
-            Debug.LogError("Cinemachine not found");
+            cinemachineVirtualCamera.enabled = value;
         }
-        cinemachineVirtualCamera.enabled = value;
     }
 
     public void SaveData(ref SaveData data)

@@ -39,38 +39,56 @@ public abstract class BaseInputState : IInputState
 }
 public class GameplayState : BaseInputState
 {
-    readonly Player player;
+    Player player;
     InputActionMap[] actionMaps;
 
-    public GameplayState(Player player)
+    public GameplayState()
     {
-        this.player = player;
+        player = Player.Instance;
+        Player.OnPlayerSpawned += HandlePlayerSpawned;
+        Player.OnPlayerDespawned += HandlePlayerDespawned;
         actionMaps = new InputActionMap[]{InputHandler.Instance.controls.Player, InputHandler.Instance.controls.UI};
     }
     protected override InputActionMap[] GetInputActionMaps() => actionMaps;
     protected override void SubcribeEvent()
     {
-        InputHandler.Instance.controls.Player.Interact.performed += ctx => player.TryInteract();
+        InputHandler.Instance.controls.Player.Interact.performed += OnInteractPerformed;
         InputHandler.Instance.controls.Player.Move.performed += OnMovePerformed;
         InputHandler.Instance.controls.Player.Move.canceled += OnMoveCanceled;
-        InputHandler.Instance.controls.Player.Back.performed += ctx =>
-            GameManager.Instance.GoBack();
+        InputHandler.Instance.controls.Player.Back.performed += OnBackPerformed;
         CameraManager.Instance.SetActiveCinemachineCamera(true);
     }
 
     protected override void UnsubcribeEvent()
     {
-        player.Stop();
-        InputHandler.Instance.controls.Player.Interact.performed -= ctx => player.TryInteract();
+        if (player != null)
+            player.Stop();
+        InputHandler.Instance.controls.Player.Interact.performed -= OnInteractPerformed;
         InputHandler.Instance.controls.Player.Move.performed -= OnMovePerformed;
         InputHandler.Instance.controls.Player.Move.canceled -= OnMoveCanceled;
-        InputHandler.Instance.controls.Player.Back.performed -= ctx =>
-            GameManager.Instance.GoBack();
+        InputHandler.Instance.controls.Player.Back.performed -= OnBackPerformed;
         CameraManager.Instance.SetActiveCinemachineCamera(false);
     }
+    private void HandlePlayerSpawned(Player player)
+    {
+        this.player = player;
+    }
 
+    private void HandlePlayerDespawned(Player player)
+    {
+        if (this.player == player)
+            this.player = null;
+    }
+    private void OnInteractPerformed(InputAction.CallbackContext ctx)
+    {
+        if (player != null)
+            player.TryInteract();
+    }
+
+    private void OnBackPerformed(InputAction.CallbackContext ctx) => GameManager.Instance.GoBack();
     private void OnMovePerformed(InputAction.CallbackContext ctx)
     {
+        Debug.Log("on move performed");
         OnNavigate(ctx.ReadValue<Vector2>());
     }
 
@@ -81,7 +99,8 @@ public class GameplayState : BaseInputState
 
     public void OnNavigate(Vector2 dir)
     {
-        player.Move(dir);
+        if (player != null)
+            player.Move(dir);
     }
 }
 
@@ -147,7 +166,7 @@ public class ActionChoiceState : ChoiceState
     public override void OnBack(InputAction.CallbackContext ctx)
     {
         UIManager.Instance.HideAction();
-        InputStateManager.Instance.SetState(new GameplayState(Player.Instance));
+        InputStateManager.Instance.SetState(new GameplayState());
     }
 }
 
@@ -221,7 +240,7 @@ public class ReadDiaryState : IInputState
     public void OnBack()
     {
         diary.Close();
-        InputStateManager.Instance.SetState(new GameplayState(Player.Instance));
+        InputStateManager.Instance.SetState(new GameplayState());
     }
 }
 

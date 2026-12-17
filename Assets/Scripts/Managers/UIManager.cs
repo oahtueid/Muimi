@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class UIManager : PersistentManager<UIManager>
+public class UIManager : SceneManager<UIManager>
 {
     private Dictionary<string, GameObject> panels;
     public ActionPanel actionPanel;
 
-    private void Awake()
+    protected override void OnAwake()
     {
         panels = new();
         foreach (Transform child in transform)

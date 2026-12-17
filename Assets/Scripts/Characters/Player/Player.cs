@@ -1,8 +1,11 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player : PersistentManager<Player>, IDataPersistence
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Animator))]
+public class Player : SceneManager<Player>, IDataPersistence
 {
     // Move
     private Vector2 moveInput;
@@ -19,32 +22,26 @@ public class Player : PersistentManager<Player>, IDataPersistence
 
     [SerializeField]
     GameObject hintUI;
+    public static event Action<Player> OnPlayerSpawned;
+    public static event Action<Player> OnPlayerDespawned;
+    private void OnEnable()
+    {
+        OnPlayerSpawned?.Invoke(this);
+    }
 
-    private void Awake()
+    private void OnDisable()
+    {
+        moveInput = Vector2.zero;
+        OnPlayerDespawned?.Invoke(this);
+    }   
+    protected override void OnAwake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        if (!animator || !rb)
-        {
-            Debug.LogWarning("Animator or Rigidbody not found");
-        }
+        lastMoveTime = Time.time;
     }
 
-    // private void OnEnable()
-    // {
-    //     InputHandler.Instance.controls.Player.Move.performed += ctx =>
-    //         moveInput = ctx.ReadValue<Vector2>();
-    //     InputHandler.Instance.controls.Player.Move.canceled += ctx => moveInput = Vector2.zero;
-    // }
-
-    // private void OnDisable()
-    // {
-    //     InputHandler.Instance.controls.Player.Move.performed -= ctx =>
-    //         moveInput = ctx.ReadValue<Vector2>();
-    //     InputHandler.Instance.controls.Player.Move.canceled -= ctx => moveInput = Vector2.zero;
-    // }
-
-    private void Update()
+    private void FixedUpdate()
     {
         animator.SetBool("IsMoving", false);
         if (moveInput != Vector2.zero && Time.time - lastMoveTime > moveCooldown)

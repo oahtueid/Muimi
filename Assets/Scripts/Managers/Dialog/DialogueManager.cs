@@ -17,7 +17,7 @@ public struct DialogueData
 public class DialogueManager : PersistentManager<DialogueManager>, IDataPersistence
 {
     public TextAsset inkJson;
-    public Story currentStory { get; private set; }
+    public Story CurrentStory { get; private set; }
     public string CurrentKnotName { get; private set; }
     public Action OnEnterDialogue;
     public Action OnExitDialogue;
@@ -37,16 +37,15 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
     public void LoadFile(string inkFileName, string section = null)
     {
         inkJson = Resources.Load<TextAsset>($"Dialogue/{inkFileName}");
-        currentStory = new Story(inkJson.text);
+        CurrentStory = new Story(inkJson.text);
 
         if (section != null && section != "")
-            currentStory.ChoosePathString(section);
+            CurrentStory.ChoosePathString(section);
         BindFunctions();
     }
 
     public void StartDialogue()
     {
-        UIManager.Instance.Show("ScriptUI");
         InputStateManager.Instance.PushState(new DialogueState(this));
         OnEnterDialogue?.Invoke();
         Continue();
@@ -59,14 +58,14 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
 
     public void Continue()
     {
-        List<Choice> choices = currentStory.currentChoices;
-        if (currentStory.canContinue)
+        List<Choice> choices = CurrentStory.currentChoices;
+        if (CurrentStory.canContinue)
         {
-            string text = currentStory.Continue();
-            choices = currentStory.currentChoices;
+            string text = CurrentStory.Continue();
+            choices = CurrentStory.currentChoices;
 
             Debug.Log("Current: " + text);
-            DialogueData data = BuildDialogueData(text, choices, currentStory.currentTags);
+            DialogueData data = BuildDialogueData(text, choices, CurrentStory.currentTags);
             OnProceedDialogue?.Invoke(data);
             if (choices.Count > 0)
             {
@@ -151,47 +150,48 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
         {
             LoadFile(fileName);
         }
-        if (currentStory == null)
+        if (CurrentStory == null)
         {
             LoadFile("main");
         }
-        currentStory.ChoosePathString(pathName);
+        CurrentStory.ChoosePathString(pathName);
         StartDialogue();
         OnFinishDialogue = onFinish;
     }
 
     void BindFunctions()
     {
-        currentStory.BindExternalFunction(
+        CurrentStory.BindExternalFunction(
             "AddObjective",
             (string id) =>
             {
                 ObjectiveManager.Instance.AddObjective(id);
             }
         );
-        currentStory.BindExternalFunction(
+        CurrentStory.BindExternalFunction(
             "CompleteObjective",
             (string id) =>
             {
                 ObjectiveManager.Instance.CompleteObjective(id);
             }
         );
-        currentStory.BindExternalFunction(
+        CurrentStory.BindExternalFunction(
             "StartMinigame",
             (string name) =>
             {
-                if (name == "Rhythm")
+                InputStateManager.Instance.PopState();
+                switch (name)
                 {
-                    SceneManager.LoadScene("Rhythm");
-                }
-                if (name == "Exam")
-                {
-                    Debug.Log("play exam game");
-                    SceneManager.LoadScene("Exercise");
+                    case "Rhythm":
+                        SceneManager.LoadScene("Rhythm");
+                        break;
+                    case "Exam":
+                        SceneManager.LoadScene("Exercise");
+                        break;
                 }
             }
         );
-        currentStory.BindExternalFunction(
+        CurrentStory.BindExternalFunction(
             "PlayCutscene",
             (string name) =>
             {
@@ -202,12 +202,12 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
 
     public void SaveData(ref SaveData data)
     {
-        if (!currentStory)
+        if (!CurrentStory)
         {
             Debug.LogError("No Story to save!");
             return;
         }
-        data.currentStoryJson = currentStory.state.ToJson();
+        data.currentStoryJson = CurrentStory.state.ToJson();
         data.dialogueStateData = currentState;
     }
 
@@ -216,13 +216,16 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
         currentState = data.dialogueStateData;
         if (data.currentStoryJson == "")
             return;
-
-        currentStory.state.LoadJson(data.currentStoryJson);
-        string text = currentStory.currentText;
-        List<Choice> choices = currentStory.currentChoices;
+        if (CurrentStory == null)
+        {
+            LoadFile("main");
+        }
+        CurrentStory.state.LoadJson(data.currentStoryJson);
+        string text = CurrentStory.currentText;
+        List<Choice> choices = CurrentStory.currentChoices;
         if (text != "" || choices.Count > 0)
         {
-            DialogueData dialogueData = BuildDialogueData(text, choices, currentStory.currentTags);
+            DialogueData dialogueData = BuildDialogueData(text, choices, CurrentStory.currentTags);
             OnProceedDialogue?.Invoke(dialogueData);
             if (choices.Count > 0)
             {

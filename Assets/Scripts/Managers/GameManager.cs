@@ -59,7 +59,7 @@ public class GameManager : PersistentManager<GameManager>
             }
         }
         if (InputStateManager.Instance.CurrentState == null)
-            InputStateManager.Instance.SetState(new GameplayState(Player.Instance));
+            InputStateManager.Instance.SetState(new GameplayState());
         // Comment to test rhythm minigame
         if (currentStory != "")
         {

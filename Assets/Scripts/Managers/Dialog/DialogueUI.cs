@@ -130,7 +130,7 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
                 Button button = CreateChoiceView(choice.text.Trim());
                 button.onClick.AddListener(() =>
                 {
-                    DialogueManager.Instance.currentStory.ChooseChoiceIndex(choice.index);
+                    DialogueManager.Instance.CurrentStory.ChooseChoiceIndex(choice.index);
                     DialogueManager.Instance.Continue();
                     InputStateManager.Instance.PopState();
                 });
@@ -164,7 +164,7 @@ public class DialogueUI : MonoBehaviour, IDataPersistence
 
     void UpdateBackground(string backgroundId)
     {
-        if (backgroundId != StoryConstants.NONE && backgroundId != null)
+        if (backgroundId != StoryConstants.NONE && backgroundId != "")
         {
             sceneImage.enabled = true;
             Addressables
