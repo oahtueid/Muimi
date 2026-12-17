@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
-public class Player : SceneManager<Player>, IDataPersistence
+public class Player : SceneManager<Player>
 {
     // Move
     private Vector2 moveInput;
@@ -24,6 +24,7 @@ public class Player : SceneManager<Player>, IDataPersistence
     GameObject hintUI;
     public static event Action<Player> OnPlayerSpawned;
     public static event Action<Player> OnPlayerDespawned;
+
     private void OnEnable()
     {
         OnPlayerSpawned?.Invoke(this);
@@ -33,12 +34,45 @@ public class Player : SceneManager<Player>, IDataPersistence
     {
         moveInput = Vector2.zero;
         OnPlayerDespawned?.Invoke(this);
-    }   
+        SyncToSession();
+    }
+
     protected override void OnAwake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         lastMoveTime = Time.time;
+    }
+
+    private void Start()
+    {
+        RestoreFromSession();
+    }
+
+    public void RestoreFromSession()
+    {
+        var session = GameSessionState.Instance.SessionState;
+        if (session == null || !session.hasSavedPosition)
+            return;
+
+        // Tránh nội suy vật lý nhảy ngang màn hình khi đặt lại vị trí
+        rb.position = session.playerPosition;
+        transform.position = session.playerPosition;
+        lastMoveDir = session.lastMoveDir;
+
+        if (animator != null)
+        {
+            animator.SetFloat("MoveX", lastMoveDir.x);
+            animator.SetFloat("MoveY", lastMoveDir.y);
+            animator.SetBool("IsMoving", false);
+        }
+    }
+
+    public void SyncToSession()
+    {
+        if (rb == null)
+            return;
+        GameSessionState.Instance?.RecordPlayerPosition(rb.position, lastMoveDir);
     }
 
     private void FixedUpdate()
@@ -56,6 +90,7 @@ public class Player : SceneManager<Player>, IDataPersistence
             animator.SetFloat("MoveY", moveInput.y);
             animator.SetBool("IsMoving", true);
             lastMoveDir = moveInput;
+            GameSessionState.Instance?.RecordPlayerPosition(targetPos, lastMoveDir);
         }
     }
 
@@ -148,15 +183,5 @@ public class Player : SceneManager<Player>, IDataPersistence
     void HideInteractHint()
     {
         hintUI.SetActive(false);
-    }
-
-    public void SaveData(ref SaveData data)
-    {
-        data.playerPosition = transform.position;
-    }
-
-    public void LoadData(SaveData data)
-    {
-        transform.position = data.playerPosition;
     }
 }

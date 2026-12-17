@@ -88,7 +88,6 @@ public class GameplayState : BaseInputState
     private void OnBackPerformed(InputAction.CallbackContext ctx) => GameManager.Instance.GoBack();
     private void OnMovePerformed(InputAction.CallbackContext ctx)
     {
-        Debug.Log("on move performed");
         OnNavigate(ctx.ReadValue<Vector2>());
     }
 

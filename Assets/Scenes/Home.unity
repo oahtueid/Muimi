@@ -13535,6 +13535,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 435476249}
+  - component: {fileID: 435476250}
   m_Layer: 0
   m_Name: Cameras
   m_TagString: Untagged
@@ -13561,6 +13562,30 @@ Transform:
   - {fileID: 1397920794}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &435476250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435476248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5225bd7c9604b544db88436883e73be5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
+  confiner: {fileID: 0}
+  cinemachineVirtualCamera: {fileID: 709131172}
+  sceneZones:
+  - zoneId: 2ndFloor
+    boundingShape: {fileID: 497876612}
+  - zoneId: 1stFloor
+    boundingShape: {fileID: 1136133452}
+  - zoneId: Street
+    boundingShape: {fileID: 1737540667}
+  - zoneId: School
+    boundingShape: {fileID: 147625411}
+  defaultZoneId: 2ndFloor
 --- !u!224 &441468449 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2447332721541398092, guid: 45511739f5be842449c70880d1c56920, type: 3}
@@ -110544,10 +110569,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2069000209}
-  - component: {fileID: 2069000211}
   - component: {fileID: 2069000214}
   - component: {fileID: 2069000215}
   - component: {fileID: 2069000216}
+  - component: {fileID: 2069000220}
   - component: {fileID: 2069000217}
   - component: {fileID: 2069000219}
   - component: {fileID: 2069000218}
@@ -110574,20 +110599,6 @@ Transform:
   - {fileID: 1525453823}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2069000211
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2069000208}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5225bd7c9604b544db88436883e73be5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
-  confiner: {fileID: 0}
-  cinemachineVirtualCamera: {fileID: 709131172}
 --- !u!114 &2069000214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110690,6 +110701,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9ac27e90b5ee3048ad279244d462fa2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
+--- !u!114 &2069000220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069000208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cc6fd4a145c5af42904ec669e7e6777, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSessionState
 --- !u!1001 &2082075227
 PrefabInstance:
   m_ObjectHideFlags: 0

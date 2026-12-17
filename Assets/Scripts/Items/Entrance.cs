@@ -32,7 +32,7 @@ public class Entrance : MonoBehaviour
                 "fade",
                 () =>
                 {
-                    CameraManager.Instance.ChangeScene(destination.position, confiner);
+                    CameraManager.Instance.ChangeScene(confiner);
                     MoveToDestination(other.gameObject);
                 }
             );

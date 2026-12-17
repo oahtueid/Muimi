@@ -15,7 +15,7 @@ public class PersistentManager<T> : MonoBehaviour
                 if (instance == null)
                 {
                     Debug.LogError(
-                        $"No instance of {typeof(T)} found in scene {SceneManager.GetActiveScene()}!"
+                        $"No instance of {typeof(T)} found in scene {SceneManager.GetActiveScene().name}!"
                     );
                 }
             }
@@ -51,7 +51,7 @@ public class SceneManager<T> : MonoBehaviour
                 if (instance == null)
                 {
                     Debug.LogError(
-                        $"No instance of {typeof(T)} found in scene {SceneManager.GetActiveScene()}!"
+                        $"No instance of {typeof(T)} found in scene {SceneManager.GetActiveScene().name}!"
                     );
                 }
             }
