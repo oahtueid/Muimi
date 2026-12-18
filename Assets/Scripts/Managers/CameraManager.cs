@@ -57,7 +57,6 @@ public class CameraManager : SceneManager<CameraManager>
         )
             ? GameSessionState.Instance.SessionState.activeZoneId
             : defaultZoneId;
-            Debug.Log("cam zone: " +targetZone);
 
         if (!string.IsNullOrEmpty(targetZone))
             GameSessionState.Instance?.SetActiveZone(targetZone);
@@ -76,14 +75,6 @@ public class CameraManager : SceneManager<CameraManager>
         confiner.BoundingShape2D = dest;
         GameSessionState.Instance?.SetActiveZone(dest.name);
 
-    }
-
-    public void SetActiveCinemachineCamera(bool value)
-    {
-        if (cinemachineVirtualCamera != null)
-        {
-            cinemachineVirtualCamera.enabled = value;
-        }
     }
 
     public void ApplyConfinerForZone(string zoneId)

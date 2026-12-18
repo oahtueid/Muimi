@@ -42,7 +42,8 @@ public class SlidingText : MonoBehaviour
 
     public void TypeText(string text)
     {
-       typeTextCoroutine = StartCoroutine(TypeTextCoroutine(text));
+        textUI.text = "";
+        typeTextCoroutine = StartCoroutine(TypeTextCoroutine(text));
     }
 
     public void SkipTypeText()

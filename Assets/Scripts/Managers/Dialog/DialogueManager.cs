@@ -225,6 +225,10 @@ public class DialogueManager : PersistentManager<DialogueManager>, IDataPersiste
         List<Choice> choices = CurrentStory.currentChoices;
         if (text != "" || choices.Count > 0)
         {
+            if(InputStateManager.Instance.CurrentState.GetType() != typeof(DialogueState))
+            {
+                InputStateManager.Instance.PushState(new DialogueState(this));
+            }
             DialogueData dialogueData = BuildDialogueData(text, choices, CurrentStory.currentTags);
             OnProceedDialogue?.Invoke(dialogueData);
             if (choices.Count > 0)

@@ -56,7 +56,6 @@ public class GameplayState : BaseInputState
         InputHandler.Instance.controls.Player.Move.performed += OnMovePerformed;
         InputHandler.Instance.controls.Player.Move.canceled += OnMoveCanceled;
         InputHandler.Instance.controls.Player.Back.performed += OnBackPerformed;
-        CameraManager.Instance.SetActiveCinemachineCamera(true);
     }
 
     protected override void UnsubcribeEvent()
@@ -67,7 +66,6 @@ public class GameplayState : BaseInputState
         InputHandler.Instance.controls.Player.Move.performed -= OnMovePerformed;
         InputHandler.Instance.controls.Player.Move.canceled -= OnMoveCanceled;
         InputHandler.Instance.controls.Player.Back.performed -= OnBackPerformed;
-        CameraManager.Instance.SetActiveCinemachineCamera(false);
     }
     private void HandlePlayerSpawned(Player player)
     {
